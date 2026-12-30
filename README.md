@@ -1,6 +1,6 @@
 # Super Tic-Tac-Toe
 
-A browser-based Super Tic-Tac-Toe game with three ways to play:
+A browser-based Super Tic-Tac-Toe game with three ways to play :
 
 - **Against AI** — Easy, Medium and Hard difficulty levels. The Hard AI uses Minimax with Alpha-Beta Pruning.
 - **Pass n Play** — two people take turns on the same device.
@@ -10,20 +10,20 @@ A browser-based Super Tic-Tac-Toe game with three ways to play:
 
 1. Install Python 3.10 or newer.
 2. Open a terminal in this project folder.
-3. Create and activate a virtual environment (recommended):
+3. Create and activate a virtual environment (recommended) :
 
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
    ```
 
-4. Install dependencies:
+4. Install dependencies :
 
    ```bash
    pip install -r requirements.txt
    ```
 
-5. Start the server:
+5. Start the server :
 
    ```bash
    python app.py
