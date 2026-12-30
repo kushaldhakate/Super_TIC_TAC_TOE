@@ -39,7 +39,7 @@ A browser-based Super Tic-Tac-Toe game with three ways to play:
 4. Copy and share the displayed invite link with the other player. Both devices must be on the same Wi-Fi network.
 5. The other player opens the link, enters a username and the room password (if set), then joins.
 
-The host computer must keep the Flask server running for the whole match. If macOS or Windows asks whether Python may accept incoming network connections, allow it on the private/local network. If another device cannot connect, check that both devices are on the same Wi-Fi and that the host computer's firewall permits incoming connections on port 5000.
+The host computer must keep the Flask server running for the whole match. If macOS or Windows asks whether Python may accept incoming network connections, allow it on the Private/Local network. If another device cannot connect, check that both devices are on the same Wi-Fi and that the host computer's firewall permits incoming connections on port 5000.
 
 Rooms are stored in memory on the host server and are cleared when the server stops. The room browser lists rooms hosted by the server the browser is currently connected to; it is not a network-wide automatic discovery service. Sharing the invite link is the simplest way to connect to a host.
 
