@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <title>Super Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="eyebrow">THE STRATEGY GAME</div>
+      <h1>Super Tic-Tac-Toe</h1>
+      <p>Nine boards. One ultimate winner.</p>
+    </header>
+
+    <section id="welcomeScreen" class="welcome-screen panel">
+      <div class="welcome-copy"><span class="eyebrow">WELCOME TO THE ARENA</span><h2>Ready to make your move?</h2><p>Choose how you want to play.</p></div>
+      <form id="usernameForm" class="name-form">
+        <label for="username">Your username</label>
+        <input id="username" name="username" maxlength="20" autocomplete="nickname" placeholder="Enter your name" required>
+        <button class="primary-btn" type="submit">Continue <span>→</span></button>
+      </form>
+      <div id="modeMenu" class="mode-menu hidden">
+        <button class="mode-card" data-mode="ai"><span class="mode-icon">✦</span><strong>Against AI</strong><small>Challenge the computer at three difficulty levels.</small><span class="card-arrow">→</span></button>
+        <button class="mode-card" data-mode="pass"><span class="mode-icon">⇄</span><strong>Pass n Play</strong><small>Two players, one device. Take turns locally.</small><span class="card-arrow">→</span></button>
+        <button class="mode-card" data-mode="local"><span class="mode-icon">⌁</span><strong>Local Multiplayer</strong><small>Play with someone on the same Wi-Fi network.</small><span class="card-arrow">→</span></button>
+      </div>
+      <div id="localMenu" class="local-menu hidden">
+        <button id="hostButton" class="primary-btn">Host a game</button>
+        <button id="browseButton" class="secondary-btn">Join a game</button>
+        <button id="backToModes" class="text-btn">← Back to game modes</button>
+      </div>
+      <div id="hostPanel" class="room-panel hidden">
+        <h3>Host a room</h3><p>Your room will appear in the join list on this server.</p>
+        <label for="roomPassword">Room password <span>(optional)</span></label>
+        <input id="roomPassword" type="password" maxlength="64" placeholder="Leave blank for no password">
+        <button id="createRoomButton" class="primary-btn">Create room</button>
+        <button class="text-btn back-local">← Back</button>
+      </div>
+      <div id="joinPanel" class="room-panel hidden">
+        <div class="panel-title-row"><div><h3>Available rooms</h3><p>Choose a room hosted on this local server.</p></div><button id="refreshRooms" class="icon-btn" aria-label="Refresh rooms">↻</button></div>
+        <div id="roomList" class="room-list"><p class="empty-state">Loading rooms…</p></div>
+        <div id="joinPasswordWrap" class="hidden"><label for="joinPassword">Room password</label><input id="joinPassword" type="password" placeholder="Enter room password"><button id="confirmJoin" class="primary-btn">Join selected room</button></div>
+        <button class="text-btn back-local">← Back</button>
+      </div>
+      <p id="menuMessage" class="menu-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="gameScreen" class="hidden">
+      <div class="toolbar panel">
+        <div class="status-wrap"><span class="status-dot"></span><div><div class="small-label">GAME STATUS</div><div id="message" aria-live="polite">Your turn</div></div></div>
+        <div class="controls"><label id="difficultyLabel" for="difficulty">AI difficulty</label><select id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select><button id="newGame" class="secondary-btn">New game</button><button id="mainMenu" class="text-btn">Menu</button></div>
+      </div>
+      <div id="roomInfo" class="room-info hidden"><div><span class="small-label">ROOM</span><strong id="roomCode"></strong><span id="roomPlayers"></span></div><div class="room-share"><input id="inviteLink" readonly aria-label="Room invite link"><button id="copyInvite" class="secondary-btn">Copy invite link</button></div></div>
+      <section class="game-layout">
+        <div class="board-area panel"><div class="board-hint" id="boardHint">Choose a cell in the highlighted board.</div><div id="superBoard" class="super-board" aria-label="Super Tic-Tac-Toe board"></div><div class="legend"><span><i class="legend-x">X</i> <b id="xName">Player 1</b></span><span><i class="legend-o">O</i> <b id="oName">Player 2</b></span><span><i class="legend-active"></i> Active board</span></div></div>
+        <aside class="sidebar">
+          <section class="panel side-panel"><div class="section-heading">HOW TO PLAY</div><ol class="rules"><li>Win a small 3×3 board to claim it.</li><li>Win three small boards in a row to win the game.</li><li>Your cell sends the next player to the matching small board.</li><li>If that board is finished, the next player may choose any open board.</li></ol></section>
+          <section class="panel side-panel"><div class="section-heading">MATCH STATS</div><div class="stat-row"><span id="xStatLabel">X small boards</span><strong id="xWins">0</strong></div><div class="stat-row"><span id="oStatLabel">O small boards</span><strong id="oWins">0</strong></div><div class="stat-row"><span>Moves played</span><strong id="moves">0</strong></div><div class="stat-row" id="thinkTimeRow"><span>AI decision time</span><strong id="thinkTime">—</strong></div></section>
+          <section class="panel side-panel" id="aiMethodPanel"><div class="section-heading">AI METHOD</div><p class="method-copy" id="methodCopy">Medium uses heuristic scoring to select promising moves.</p><div class="tag-row"><span class="tag">Search</span><span class="tag">Heuristics</span><span class="tag">Game AI</span></div></section>
+        </aside>
+      </section>
+    </section>
+    <footer>Built with Python · Flask · JavaScript · HTML/CSS</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
